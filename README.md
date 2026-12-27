@@ -86,12 +86,6 @@ python -m unittest discover -s tests -v
 ```
 
 Après avoir effectué le docker login, testé la version et vérifié les commandes proposées, ajouter --execute pour construire, taguer, pousser et tirer réellement l'image. Ne pas utiliser --execute avec le namespace d'exemple. Pour promouvoir latest, fournir explicitement --latest.
+<img width="301" height="111" alt="image" src="https://github.com/user-attachments/assets/2303a812-52d4-44b4-ad9b-a4ac27a2977a" />
+<img width="305" height="80" alt="image" src="https://github.com/user-attachments/assets/6f3d35e5-5ed0-472e-ab61-c7a1ca184af0" />
 
-## 7 — Sécurité
-- Ne jamais ajouter les tokens, mots de passe, fichiers .env ou clés à l'image et ne pas afficher le fichier Docker config.json : il peut contenir des identifiants.
-- Utiliser le gestionnaire d'identifiants Docker ou les secrets de CI/CD, avec permissions minimales.
-- ARG APP_VERSION n'est pas un secret.
-- Nettoyer la session : docker logout puis docker logout ghcr.io.
-
-## Vérification de cette archive
-Les réponses HTTP des versions 1.0 et 1.1 ont été testées avec Node.js directement. Les tests de génération des références et plans de publication sont locaux. Docker n'est pas disponible dans l'environnement de préparation : les pushes/pulls, l'authentification et l'exécution des conteneurs ne sont pas vérifiés ici. Aucune publication externe n'a été effectuée.
